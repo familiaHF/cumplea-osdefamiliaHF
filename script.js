@@ -10,7 +10,7 @@ const cumpleanos = [
         nombre: "JOSE LUIS",
         apellido: "HUANACUNI FLORES",
         dia: 4,
-        mes: 7
+        mes: 8
     },
 
     {
@@ -45,7 +45,7 @@ const cumpleanos = [
         nombre: "ALICIA",
         apellido: "GARCIA LOPEZ",
         dia: 17,
-        mes: 11
+        mes: 12
     }
 
 ];

@@ -3,9 +3,9 @@
 const cumpleanos = [
 
     {
-        nombre: "AXEL M.",
-        apellido: "DIBUCHO MEJIA",
-        dia: 16,
+        nombre: "jose luis",
+        apellido: "huanacuni flores",
+        dia: 4,
         mes: 8
     },
 

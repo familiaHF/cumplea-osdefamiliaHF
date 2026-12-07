@@ -41,7 +41,7 @@ const cumpleanos = [
         nombre: "ALICIA",
         apellido: "GARCIA LOPEZ",
         dia: 17,
-        mes: 12
+        mes: 11
     }
 
 ];

@@ -60,7 +60,7 @@ const nombresMeses = [
     "SEPTIEMBRE",
     "OCTUBRE",
     "NOVIEMBRE",
-    "DICIEMBRE"
+    "DICIEMBRE",
 ];
 
 // DÍAS DE LA SEMANA
@@ -72,7 +72,7 @@ const diasSemana = [
     "Miércoles",
     "Jueves",
     "Viernes",
-    "Sábado"
+    "Sábado",
 ];
 
 // FECHA ACTUAL

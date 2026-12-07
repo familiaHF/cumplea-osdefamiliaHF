@@ -1,10 +1,14 @@
+
+// ======================================
 // LISTA DE CUMPLEAÑOS
+// Los meses se escriben del 1 al 12
+// ======================================
 
 const cumpleanos = [
 
     {
-        nombre: "jose luis",
-        apellido: "huanacuni flores",
+        nombre: "JOSE LUIS",
+        apellido: "HUANACUNI FLORES",
         dia: 4,
         mes: 7
     },
@@ -13,28 +17,28 @@ const cumpleanos = [
         nombre: "DAVID O.",
         apellido: "VILLANUEVA CASTRO",
         dia: 19,
-        mes: 8
+        mes: 9
     },
 
     {
         nombre: "CESAR U.",
         apellido: "BEDON NAVARRO",
         dia: 20,
-        mes: 8
+        mes: 9
     },
 
     {
         nombre: "ANTHONY L.",
         apellido: "TRILLO CANALES",
         dia: 22,
-        mes: 8
+        mes: 9
     },
 
     {
         nombre: "ALEXANDRA I.",
         apellido: "MELGAREJO ROMERO",
         dia: 26,
-        mes: 8
+        mes: 9
     },
 
     {
@@ -46,7 +50,9 @@ const cumpleanos = [
 
 ];
 
+// ======================================
 // NOMBRES DE LOS MESES
+// ======================================
 
 const nombresMeses = [
     "ENERO",
@@ -60,10 +66,12 @@ const nombresMeses = [
     "SEPTIEMBRE",
     "OCTUBRE",
     "NOVIEMBRE",
-    "DICIEMBRE",
+    "DICIEMBRE"
 ];
 
+// ======================================
 // DÍAS DE LA SEMANA
+// ======================================
 
 const diasSemana = [
     "Domingo",
@@ -72,10 +80,12 @@ const diasSemana = [
     "Miércoles",
     "Jueves",
     "Viernes",
-    "Sábado",
+    "Sábado"
 ];
 
-// FECHA ACTUAL
+// ======================================
+// FECHA Y HORA ACTUAL
+// ======================================
 
 const hoy = new Date();
 
@@ -83,11 +93,13 @@ const tituloHoy = document.getElementById("tituloHoy");
 const mensajeHoy = document.getElementById("mensajeHoy");
 const lista = document.getElementById("listaCumpleanos");
 
+// ======================================
 // COMPROBAR CUMPLEAÑOS DE HOY
+// ======================================
 
 const cumpleanosHoy = cumpleanos.filter(persona =>
     persona.dia === hoy.getDate() &&
-    persona.mes === hoy.getMonth()
+    persona.mes === hoy.getMonth() + 1
 );
 
 if (cumpleanosHoy.length > 0) {
@@ -101,38 +113,57 @@ if (cumpleanosHoy.length > 0) {
 
     tituloHoy.textContent = "SIN CUMPLEAÑOS POR HOY";
 
-    mensajeHoy.textContent = "Hoy guardamos las tortas";
+    mensajeHoy.textContent =
+        "Hoy guardamos las tortas";
 
 }
 
-// CALCULAR LAS PRÓXIMAS FECHAS
+// ======================================
+// CALCULAR LOS PRÓXIMOS CUMPLEAÑOS
+// ======================================
 
 const proximos = cumpleanos.map(persona => {
 
-    let fecha = new Date(
-        hoy.getFullYear(),
-        persona.mes,
-        persona.dia
-    );
-
-    // Comprobar que la fecha sea válida
+    // Validar día y mes
 
     if (
-        fecha.getMonth() !== persona.mes ||
-        fecha.getDate() !== persona.dia
+        !Number.isInteger(persona.dia) ||
+        !Number.isInteger(persona.mes) ||
+        persona.mes < 1 ||
+        persona.mes > 12 ||
+        persona.dia < 1 ||
+        persona.dia > 31
     ) {
+        console.error("Fecha incorrecta:", persona);
         return null;
     }
 
-    // Si el cumpleaños ya pasó, pasar al siguiente año
+    let fecha = new Date(
+        hoy.getFullYear(),
+        persona.mes - 1,
+        persona.dia
+    );
+
+    // Comprobar que la fecha exista
 
     if (
-        fecha < new Date(
-            hoy.getFullYear(),
-            hoy.getMonth(),
-            hoy.getDate()
-        )
+        fecha.getMonth() !== persona.mes - 1 ||
+        fecha.getDate() !== persona.dia
     ) {
+        console.error("Fecha inválida:", persona);
+        return null;
+    }
+
+    // Si el cumpleaños ya pasó,
+    // mostrarlo para el siguiente año.
+
+    const hoySinHora = new Date(
+        hoy.getFullYear(),
+        hoy.getMonth(),
+        hoy.getDate()
+    );
+
+    if (fecha < hoySinHora) {
         fecha.setFullYear(fecha.getFullYear() + 1);
     }
 
@@ -143,13 +174,17 @@ const proximos = cumpleanos.map(persona => {
 
 }).filter(persona => persona !== null);
 
+// ======================================
 // ORDENAR POR FECHA
+// ======================================
 
 proximos.sort((a, b) =>
     a.fecha - b.fecha
 );
 
+// ======================================
 // MOSTRAR LOS PRÓXIMOS 12 MESES
+// ======================================
 
 const limite = new Date(
     hoy.getFullYear(),
@@ -161,7 +196,9 @@ const siguientes = proximos.filter(persona =>
     persona.fecha <= limite
 );
 
+// ======================================
 // AGRUPAR POR MES Y AÑO
+// ======================================
 
 const grupos = {};
 
@@ -185,11 +222,15 @@ siguientes.forEach(persona => {
 
 });
 
-// MOSTRAR LOS CUMPLEAÑOS EN LA PÁGINA
+// ======================================
+// MOSTRAR LOS CUMPLEAÑOS
+// ======================================
 
 Object.values(grupos).forEach(grupo => {
 
     const seccion = document.createElement("section");
+
+    // TÍTULO DEL MES
 
     const titulo = document.createElement("div");
 
@@ -199,6 +240,8 @@ Object.values(grupos).forEach(grupo => {
         nombresMeses[grupo.mes] + " " + grupo.año;
 
     seccion.appendChild(titulo);
+
+    // LISTA DE PERSONAS
 
     grupo.personas.forEach(persona => {
 
@@ -211,28 +254,45 @@ Object.values(grupos).forEach(grupo => {
 
         fila.className = "persona";
 
+        // ICONO
+
         const icono = document.createElement("div");
+
         icono.className = "icono";
 
+        // NOMBRE Y APELLIDO
+
         const nombre = document.createElement("div");
+
         nombre.className = "nombre";
+
         nombre.textContent =
             persona.nombre + " " + persona.apellido;
 
+        // FECHA
+
         const fecha = document.createElement("div");
+
         fecha.className = "fecha";
 
         const numero = document.createElement("strong");
+
         numero.textContent = dia;
 
         const diaTexto = document.createElement("span");
+
         diaTexto.textContent = nombreDia;
 
         fecha.appendChild(numero);
+
         fecha.appendChild(diaTexto);
 
+        // AGREGAR ELEMENTOS
+
         fila.appendChild(icono);
+
         fila.appendChild(nombre);
+
         fila.appendChild(fecha);
 
         seccion.appendChild(fila);
@@ -242,3 +302,32 @@ Object.values(grupos).forEach(grupo => {
     lista.appendChild(seccion);
 
 });
+
+// ======================================
+// MOSTRAR FECHA Y HORA ACTUAL (OPCIONAL)
+// ======================================
+
+const fechaActual = document.getElementById("fechaActual");
+
+if (fechaActual) {
+
+    function actualizarFecha() {
+
+        const ahora = new Date();
+
+        fechaActual.textContent =
+            ahora.toLocaleDateString("es-PE", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }) + " | " +
+            ahora.toLocaleTimeString("es-PE");
+
+    }
+
+    actualizarFecha();
+
+    setInterval(actualizarFecha, 1000);
+
+}

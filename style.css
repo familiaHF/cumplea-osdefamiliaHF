@@ -1,0 +1,283 @@
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+    color: #777;
+}
+
+/* BARRA SUPERIOR */
+
+.barra {
+    background: #294783;
+    color: white;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 3px 6px #aaa;
+}
+
+.barra h1 {
+    font-size: 35px;
+}
+
+.volver {
+    position: absolute;
+    left: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 45px;
+    font-weight: bold;
+}
+
+/* MENSAJE DE CUMPLEAÑOS */
+
+.mensaje {
+    text-align: center;
+    padding: 85px 15px 55px;
+}
+
+.mensaje h2 {
+    color: #1761c9;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.mensaje p {
+    font-size: 23px;
+    margin-bottom: 22px;
+    color: #888;
+}
+
+/* TÍTULOS DE LOS MESES */
+
+.mes-titulo {
+    background: #1260df;
+    color: white;
+    padding: 35px 50px;
+    font-size: 35px;
+    font-weight: bold;
+    border-top: 12px solid #294783;
+}
+
+/* LISTA DE PERSONAS */
+
+.persona {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    min-height: 125px;
+    gap: 25px;
+}
+
+/* ICONO DE USUARIO */
+
+.icono {
+    position: relative;
+    width: 95px;
+    height: 95px;
+    border: 9px solid #a0a8b0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.icono::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #a0a8b0;
+    border-radius: 50%;
+    top: 15px;
+}
+
+.icono::after {
+    content: "";
+    position: absolute;
+    width: 43px;
+    height: 28px;
+    background: #a0a8b0;
+    border-radius: 5px 5px 15px 15px;
+    bottom: 10px;
+}
+
+/* NOMBRES */
+
+.nombre {
+    flex: 1;
+    font-size: 23px;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* FECHAS */
+
+.fecha {
+    text-align: center;
+    min-width: 100px;
+}
+
+.fecha strong {
+    display: block;
+    font-size: 55px;
+    font-weight: normal;
+}
+
+.fecha span {
+    font-size: 20px;
+}
+
+/* PÁGINA DE INICIO */
+
+.inicio {
+    background: #eef3fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.inicio .barra {
+    background: #294783;
+    height: 100px;
+    color: white;
+}
+
+.inicio .barra h1 {
+    font-size: 30px;
+}
+
+.bienvenida {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.icono-torta {
+    font-size: 100px;
+    margin-bottom: 15px;
+}
+
+.bienvenida h2 {
+    color: #294783;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.bienvenida p {
+    font-size: 22px;
+    color: #555;
+}
+
+.bienvenida .descripcion {
+    max-width: 550px;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 25px 0;
+}
+
+/* BOTÓN */
+
+.boton {
+    background: #1260df;
+    color: white;
+    padding: 18px 35px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background: #294783;
+    transform: scale(1.05);
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #294783;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .barra h1 {
+        font-size: 27px;
+    }
+
+    .mensaje h2 {
+        font-size: 23px;
+    }
+
+    .mensaje p {
+        font-size: 17px;
+    }
+
+    .mes-titulo {
+        font-size: 28px;
+        padding: 25px;
+    }
+
+    .persona {
+        gap: 12px;
+        padding: 15px 10px;
+    }
+
+    .icono {
+        width: 65px;
+        height: 65px;
+        border-width: 6px;
+    }
+
+    .icono::before {
+        width: 18px;
+        height: 18px;
+        top: 9px;
+    }
+
+    .icono::after {
+        width: 30px;
+        height: 20px;
+        bottom: 7px;
+    }
+
+    .nombre {
+        font-size: 15px;
+    }
+
+    .fecha {
+        min-width: 65px;
+    }
+
+    .fecha strong {
+        font-size: 38px;
+    }
+
+    .fecha span {
+        font-size: 14px;
+    }
+
+    .bienvenida h2 {
+        font-size: 32px;
+    }
+}

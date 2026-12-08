@@ -15,7 +15,7 @@ body {
 /* BARRA SUPERIOR */
 
 .barra {
-    background: #294783;
+    background: limegreen;
     color: white;
     height: 110px;
     display: flex;
@@ -46,7 +46,7 @@ body {
 }
 
 .mensaje h2 {
-    color: #1761c9;
+    color: limegreen;
     font-size: 30px;
     margin-bottom: 30px;
 }
@@ -65,7 +65,7 @@ body {
     padding: 35px 50px;
     font-size: 35px;
     font-weight: bold;
-    border-top: 12px solid #294783;
+    border-top: 12px solid limegreen;
 }
 
 /* LISTA DE PERSONAS */
@@ -148,7 +148,7 @@ body {
 }
 
 .inicio .barra {
-    background: #294783;
+    background: limegreen;
     height: 100px;
     color: white;
 }
@@ -173,7 +173,7 @@ body {
 }
 
 .bienvenida h2 {
-    color: #294783;
+    color: limegreen;
     font-size: 42px;
     margin-bottom: 15px;
 }
@@ -193,7 +193,7 @@ body {
 /* BOTÓN */
 
 .boton {
-    background: #1260df;
+    background: limegreen;
     color: white;
     padding: 18px 35px;
     text-decoration: none;
@@ -204,14 +204,14 @@ body {
 }
 
 .boton:hover {
-    background: #294783;
+    background: limegreen;
     transform: scale(1.05);
 }
 
 /* PIE DE PÁGINA */
 
 footer {
-    background: #294783;
+    background: limegreen;
     color: white;
     text-align: center;
     padding: 20px;
